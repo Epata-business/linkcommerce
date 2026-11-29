@@ -548,7 +548,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div id="quem-somos"><QuemSomosSection /></div>
+      <div id="quem-somos"><QuemSomosSection locale={locale} /></div>
 
       {/* ── FOOTER ── */}
       <footer className="px-6 py-10" style={{ borderTop:"1px solid rgba(255,255,255,0.06)" }}>
