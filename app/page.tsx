@@ -557,8 +557,8 @@ export default async function HomePage() {
           <div className="flex items-center gap-6 text-xs text-white/25">
             <Link href="/entrar" className="hover:text-white transition-colors">{loginLabel}</Link>
             <Link href="/comecar" className="hover:text-white transition-colors">{startLabel}</Link>
-            <Link href="/termos" className="hover:text-white transition-colors">Termos</Link>
-            <Link href="/privacidade" className="hover:text-white transition-colors">Privacidade</Link>
+            <Link href="/termos" className="hover:text-white transition-colors">{locale==="en"?"Terms":locale==="fr"?"Conditions":locale==="es"?"Términos":"Termos"}</Link>
+            <Link href="/privacidade" className="hover:text-white transition-colors">{locale==="en"?"Privacy":locale==="fr"?"Confidentialité":locale==="es"?"Privacidad":"Privacidade"}</Link>
             <a href="mailto:suporte@linkcommerce.cc" className="hover:text-white transition-colors">
               {locale==="en"?"Contact":locale==="fr"?"Contact":"Contacto"}
             </a>
