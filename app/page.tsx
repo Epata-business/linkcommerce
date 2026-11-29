@@ -490,7 +490,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── ANGOLA ── */}
-      <div id="angola"><AngolaSection /></div>
+      <div id="angola"><AngolaSection locale={locale} /></div>
 
       {/* ── COMO FUNCIONA ── */}
       <section className="py-24 px-6 relative overflow-hidden"
