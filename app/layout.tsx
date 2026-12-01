@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/session-provider";
+import { CookieConsent } from "@/components/cookie-consent";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt" className={montserrat.variable}>
       <body className="font-montserrat">
         <Providers>{children}</Providers>
+        <CookieConsent />
       </body>
     </html>
   );

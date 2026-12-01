@@ -29,10 +29,17 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     posthog.init(key, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
       ui_host: "https://us.posthog.com",
-      capture_pageview: false,  // gerido manualmente pelo PostHogPageView
+      capture_pageview: false,
       capture_pageleave: true,
       person_profiles: "identified_only",
+      opt_out_capturing_by_default: true, // só activa após consent explícito
     });
+
+    // Respeitar consent guardado
+    try {
+      const consent = localStorage.getItem("lc_cookie_consent");
+      if (consent === "accepted") posthog.opt_in_capturing();
+    } catch { /* ignore */ }
   }, [key]);
 
   if (!key) return <>{children}</>;

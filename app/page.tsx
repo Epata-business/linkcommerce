@@ -116,6 +116,19 @@ export default async function HomePage() {
     .then((planos) => planos.map((p) => Number(p.precoMensal)))
     .catch(() => [] as number[]);
 
+  // FAQ structured data
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      { "@type": "Question", name: "Quanto custa criar uma loja?", acceptedAnswer: { "@type": "Answer", text: "O plano inicial é acessível e não há comissão sobre as suas vendas." } },
+      { "@type": "Question", name: "Aceita pagamentos com Multicaixa Express?", acceptedAnswer: { "@type": "Answer", text: "Sim. Os seus clientes podem pagar via transferência bancária e Multicaixa Express." } },
+      { "@type": "Question", name: "Preciso de saber programar?", acceptedAnswer: { "@type": "Answer", text: "Não. A plataforma foi desenhada para lojistas angolanos que não são técnicos." } },
+      { "@type": "Question", name: "Quanto tempo demora a montar a loja?", acceptedAnswer: { "@type": "Answer", text: "A maioria dos lojistas fica com a loja online em menos de 30 minutos." } },
+      { "@type": "Question", name: "Posso usar o meu domínio próprio?", acceptedAnswer: { "@type": "Answer", text: "Sim. Nos planos Pro e superior pode ligar o seu domínio personalizado à sua loja." } },
+    ],
+  };
+
   // JSON-LD structured data for the landing page
   const jsonLd = {
     "@context": "https://schema.org",
@@ -149,6 +162,10 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
       />
 
       {/* ── NAV ── */}
@@ -530,6 +547,52 @@ export default async function HomePage() {
         <PricingSection locale={locale} isAngola={isAngola} />
       </section>
 
+      {/* ── FAQ ── */}
+      <section id="faq" className="py-24 px-6" style={{ borderTop:"1px solid rgba(255,255,255,0.05)" }}>
+        <div className="max-w-3xl mx-auto">
+          <p className="text-xs font-bold tracking-[0.2em] uppercase mb-4" style={{ color:"#8381FB" }}>
+            {locale==="en"?"FAQ":locale==="fr"?"FAQ":locale==="es"?"Preguntas":locale==="pt"?"Perguntas":"Perguntas"}
+          </p>
+          <h2 className="text-4xl sm:text-5xl font-extrabold mb-12 leading-tight">
+            {locale==="en"?"Common questions":locale==="fr"?"Questions fréquentes":locale==="es"?"Preguntas frecuentes":"Perguntas frequentes"}
+          </h2>
+          <div className="space-y-4">
+            {([
+              {
+                q: { pt:"Quanto custa criar uma loja?", en:"How much does it cost to create a store?", fr:"Combien coûte la création d'une boutique?", es:"¿Cuánto cuesta crear una tienda?" },
+                a: { pt:"O plano inicial é acessível e não há comissão sobre as suas vendas. Consulte a secção de preços acima para ver os planos disponíveis.", en:"The starter plan is affordable and there are no sales commissions. See the pricing section above for available plans.", fr:"Le plan de départ est abordable et il n'y a pas de commission sur vos ventes.", es:"El plan inicial es asequible y no hay comisión sobre sus ventas." },
+              },
+              {
+                q: { pt:"Aceita pagamentos com Multicaixa Express?", en:"Does it accept Multicaixa Express payments?", fr:"Accepte-t-il les paiements par Multicaixa Express?", es:"¿Acepta pagos con Multicaixa Express?" },
+                a: { pt:"Sim. Os seus clientes podem pagar via transferência bancária, comprovativo de pagamento e Multicaixa Express — os métodos mais usados em Angola.", en:"Yes. Your customers can pay by bank transfer, payment receipt and Multicaixa Express — the most used methods in Angola.", fr:"Oui. Vos clients peuvent payer par virement bancaire et Multicaixa Express.", es:"Sí. Sus clientes pueden pagar por transferencia bancaria y Multicaixa Express." },
+              },
+              {
+                q: { pt:"Preciso de saber programar?", en:"Do I need programming knowledge?", fr:"Dois-je savoir programmer?", es:"¿Necesito saber programar?" },
+                a: { pt:"Não. A plataforma foi desenhada para lojistas angolanos que não são técnicos. Crie a sua loja, adicione produtos e receba encomendas sem código.", en:"No. The platform was designed for Angolan shopkeepers who are not technical. Create your store, add products and receive orders without code.", fr:"Non. La plateforme est conçue pour les commerçants angolais non techniques.", es:"No. La plataforma está diseñada para comerciantes angoleños no técnicos." },
+              },
+              {
+                q: { pt:"Quanto tempo demora a montar a loja?", en:"How long does it take to set up the store?", fr:"Combien de temps faut-il pour ouvrir la boutique?", es:"¿Cuánto tiempo lleva montar la tienda?" },
+                a: { pt:"A maioria dos lojistas fica com a loja online em menos de 30 minutos. O processo inclui criar conta, configurar o catálogo e partilhar o link.", en:"Most shopkeepers have their online store up in under 30 minutes. The process includes creating an account, setting up the catalogue and sharing the link.", fr:"La plupart des commerçants ont leur boutique en ligne en moins de 30 minutes.", es:"La mayoría de los comerciantes tienen su tienda en línea en menos de 30 minutos." },
+              },
+              {
+                q: { pt:"Posso usar o meu domínio próprio?", en:"Can I use my own domain?", fr:"Puis-je utiliser mon propre domaine?", es:"¿Puedo usar mi propio dominio?" },
+                a: { pt:"Sim. Nos planos Pro e superior pode ligar o seu domínio personalizado (ex: www.minhafazenda.ao) à sua loja.", en:"Yes. On Pro plans and above you can connect your custom domain (e.g. www.myfarm.ao) to your store.", fr:"Oui. Sur les plans Pro et supérieurs, vous pouvez connecter votre domaine personnalisé.", es:"Sí. En los planes Pro y superiores puede conectar su dominio personalizado." },
+              },
+            ] as {q:Record<string,string>;a:Record<string,string>}[]).map((faq, i) => (
+              <details key={i} className="group rounded-2xl cursor-pointer"
+                style={{ background:"rgba(255,255,255,0.03)", border:"1px solid rgba(255,255,255,0.07)" }}>
+                <summary className="flex items-center justify-between gap-4 p-5 font-semibold text-white/85 text-sm sm:text-base list-none select-none group-open:text-white">
+                  {faq.q[locale] ?? faq.q.pt}
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-transform group-open:rotate-45"
+                    style={{ background:"rgba(131,129,251,0.15)", color:"#8381FB" }}>+</span>
+                </summary>
+                <div className="px-5 pb-5 text-sm text-white/45 leading-relaxed">{faq.a[locale] ?? faq.a.pt}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA FINAL ── */}
       <section className="py-24 px-6 text-center relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none"
@@ -545,8 +608,23 @@ export default async function HomePage() {
             style={{ background:"linear-gradient(135deg,#153DEC,#8381FB)", boxShadow:"0 0 50px rgba(21,61,236,0.45)" }}>
             {ctaBtn}
           </Link>
+          <p className="mt-5 text-xs text-white/25">
+            {locale==="en"?"Questions? We reply within 24h.":locale==="fr"?"Questions ? Nous répondons sous 24h.":locale==="es"?"¿Preguntas? Respondemos en 24h.":"Dúvidas? Respondemos em 24h."}
+          </p>
         </div>
       </section>
+
+      {/* ── STICKY MOBILE CTA ── */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden pb-safe"
+        style={{ background:"linear-gradient(to top, rgba(8,10,18,0.98) 60%, transparent)", paddingBottom:"env(safe-area-inset-bottom, 12px)" }}>
+        <div className="px-4 py-3">
+          <Link href="/comecar"
+            className="flex items-center justify-center w-full rounded-2xl py-3.5 text-sm font-bold text-white"
+            style={{ background:"linear-gradient(135deg,#153DEC,#8381FB)", boxShadow:"0 4px 20px rgba(21,61,236,0.5)" }}>
+            {ctaBtn}
+          </Link>
+        </div>
+      </div>
 
       <div id="quem-somos"><QuemSomosSection locale={locale} /></div>
 

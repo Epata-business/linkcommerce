@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
 import dynamic from "next/dynamic";
 import { getLocale, t } from "@/lib/i18n";
+
+export const metadata: Metadata = {
+  title: "Entrar — LinkCommerce",
+  description: "Inicia sessão na tua conta LinkCommerce e gere a tua loja online em Angola.",
+};
 
 const HeroBackground = dynamic(
   () => import("@/components/landing/HeroBackground"),
@@ -163,6 +169,15 @@ export default function EntrarPage({
                 </Link>
               </div>
             </form>
+
+            {/* Demo account for reviewers */}
+            {process.env.DEMO_EMAIL && (
+              <div className="mt-4 rounded-xl px-4 py-3 text-xs" style={{ background: "rgba(21,61,236,0.1)", border: "1px solid rgba(21,61,236,0.2)" }}>
+                <p className="font-semibold text-white/70 mb-1">Conta de demonstração</p>
+                <p className="text-white/40">Email: <span className="font-mono text-white/60">{process.env.DEMO_EMAIL}</span></p>
+                <p className="text-white/40">Senha: <span className="font-mono text-white/60">{process.env.DEMO_PASSWORD ?? "demo1234"}</span></p>
+              </div>
+            )}
 
             {(process.env.GOOGLE_CLIENT_ID || process.env.GITHUB_ID || process.env.FACEBOOK_CLIENT_ID) && (
               <>

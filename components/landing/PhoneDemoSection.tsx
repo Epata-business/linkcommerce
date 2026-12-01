@@ -49,9 +49,49 @@ const SCREENS = [
 
 const INTERVAL = 3400;
 
+const SCREEN_LABELS = {
+  pt: [
+    { label: "Acesso seguro", sublabel: "Login rápido com Google ou email" },
+    { label: "Dashboard", sublabel: "Receita, pedidos pendentes e produtos — vista geral da loja" },
+    { label: "Gestão de produtos", sublabel: "Catálogo, stock e variantes num só lugar" },
+    { label: "Ponto de venda", sublabel: "Registe vendas presenciais e sincronize o stock" },
+    { label: "Temas da loja", sublabel: "Visual personalizado para cada nicho de negócio" },
+    { label: "Edição de produtos", sublabel: "Descrição, título e sugestão de preço — com Claude, no formulário do produto" },
+    { label: "Loja pública", sublabel: "O que o seu cliente vê ao entrar na loja" },
+  ],
+  en: [
+    { label: "Secure login", sublabel: "Quick login with Google or email" },
+    { label: "Dashboard", sublabel: "Revenue, pending orders and products — your store at a glance" },
+    { label: "Product management", sublabel: "Catalogue, stock and variants in one place" },
+    { label: "Point of sale", sublabel: "Register in-person sales and sync stock" },
+    { label: "Store themes", sublabel: "Custom look for every business niche" },
+    { label: "Product editor", sublabel: "Description, title and price suggestion — with Claude, right in the product form" },
+    { label: "Public store", sublabel: "What your customer sees when they visit your store" },
+  ],
+  fr: [
+    { label: "Connexion sécurisée", sublabel: "Connexion rapide avec Google ou email" },
+    { label: "Tableau de bord", sublabel: "Revenu, commandes en attente et produits — vue d'ensemble de la boutique" },
+    { label: "Gestion des produits", sublabel: "Catalogue, stock et variantes en un seul endroit" },
+    { label: "Point de vente", sublabel: "Enregistrez les ventes en présentiel et synchronisez le stock" },
+    { label: "Thèmes de boutique", sublabel: "Visuel personnalisé pour chaque niche de marché" },
+    { label: "Édition de produits", sublabel: "Description, titre et suggestion de prix — avec Claude, dans le formulaire" },
+    { label: "Boutique publique", sublabel: "Ce que votre client voit en entrant dans la boutique" },
+  ],
+  es: [
+    { label: "Acceso seguro", sublabel: "Inicio de sesión rápido con Google o email" },
+    { label: "Panel de control", sublabel: "Ingresos, pedidos pendientes y productos — vista general de la tienda" },
+    { label: "Gestión de productos", sublabel: "Catálogo, stock y variantes en un solo lugar" },
+    { label: "Punto de venta", sublabel: "Registra ventas presenciales y sincroniza el stock" },
+    { label: "Temas de tienda", sublabel: "Visual personalizado para cada nicho de negocio" },
+    { label: "Edición de productos", sublabel: "Descripción, título y sugerencia de precio — con Claude, en el formulario" },
+    { label: "Tienda pública", sublabel: "Lo que tu cliente ve al entrar en la tienda" },
+  ],
+};
+
 export function PhoneDemoSection({ locale }: { locale: string }) {
   const [active, setActive] = useState(0);
   const [animating, setAnimating] = useState(false);
+  const labels = SCREEN_LABELS[locale as keyof typeof SCREEN_LABELS] ?? SCREEN_LABELS.pt;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -157,10 +197,10 @@ export function PhoneDemoSection({ locale }: { locale: string }) {
               <div className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 mb-3 text-xs font-bold"
                 style={{ background: "rgba(21,61,236,0.15)", border: "1px solid rgba(21,61,236,0.3)", color: "#a5b4fc" }}>
                 <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "#8381FB" }} />
-                {locale === "en" ? "Live demo" : "Demo ao vivo"}
+                {locale === "en" ? "Live demo" : locale === "fr" ? "Démo en direct" : locale === "es" ? "Demo en vivo" : "Demo ao vivo"}
               </div>
-              <h3 className="text-2xl font-bold text-white mb-1">{screen.label}</h3>
-              <p className="text-white/40 text-sm">{screen.sublabel}</p>
+              <h3 className="text-2xl font-bold text-white mb-1">{labels[active].label}</h3>
+              <p className="text-white/40 text-sm">{labels[active].sublabel}</p>
             </div>
 
             {/* Screen list */}
@@ -176,7 +216,7 @@ export function PhoneDemoSection({ locale }: { locale: string }) {
                 <div className="flex-shrink-0 w-2 h-2 rounded-full transition-all duration-300"
                   style={{ background: i === active ? "#153DEC" : "rgba(255,255,255,0.1)", boxShadow: i === active ? "0 0 8px rgba(21,61,236,0.6)" : "none" }} />
                 <span className={`text-sm font-medium transition-colors ${i === active ? "text-white" : "text-white/30"}`}>
-                  {s.label}
+                  {labels[i].label}
                 </span>
                 {i === active && (
                   <div className="ml-auto">

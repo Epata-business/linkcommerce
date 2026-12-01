@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import Image from "next/image";
+import { AlertTriangle } from "lucide-react";
 
 interface Props {
   nome: string | null;
@@ -28,6 +29,31 @@ export function PerfilForm({ nome, email, image, temSenha }: Props) {
   const [salvandoSenha, setSalvandoSenha] = useState(false);
   const [msgSenha, setMsgSenha] = useState<{ tipo: "ok" | "erro"; texto: string } | null>(null);
   const [mostrarSenhas, setMostrarSenhas] = useState(false);
+
+  // Apagar conta
+  const [confirmacaoApagar, setConfirmacaoApagar] = useState("");
+  const [apagarLoading, setApagarLoading] = useState(false);
+  const [msgApagar, setMsgApagar] = useState<{ tipo: "ok" | "erro"; texto: string } | null>(null);
+
+  async function handleApagarConta(e: React.FormEvent) {
+    e.preventDefault();
+    if (confirmacaoApagar !== "APAGAR") return;
+    setApagarLoading(true);
+    setMsgApagar(null);
+    const res = await fetch("/api/perfil", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ confirmacao: "APAGAR" }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      setMsgApagar({ tipo: "ok", texto: "Conta apagada. A redirecionar…" });
+      setTimeout(() => { window.location.href = "/"; }, 2000);
+    } else {
+      setMsgApagar({ tipo: "erro", texto: data.erro ?? "Erro ao apagar a conta." });
+      setApagarLoading(false);
+    }
+  }
 
   async function handleFotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -223,6 +249,43 @@ export function PerfilForm({ nome, email, image, temSenha }: Props) {
           )}
         </div>
       )}
+
+      {/* Zona de perigo — apagar conta */}
+      <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6">
+        <div className="flex items-center gap-2 mb-3">
+          <AlertTriangle className="h-5 w-5 text-red-500" strokeWidth={1.75} />
+          <h3 className="text-sm font-bold text-red-700">Apagar conta permanentemente</h3>
+        </div>
+        <p className="text-xs text-red-600 mb-4 leading-relaxed">
+          Esta ação é irreversível. Todos os dados da tua conta — lojas, produtos, encomendas e histórico — serão eliminados permanentemente. Não é possível recuperar os dados após a eliminação.
+        </p>
+        <form onSubmit={handleApagarConta} className="space-y-3">
+          <div>
+            <label className="block text-xs font-medium text-red-700 mb-1">
+              Escreve <span className="font-mono font-bold">APAGAR</span> para confirmar
+            </label>
+            <input
+              type="text"
+              value={confirmacaoApagar}
+              onChange={e => setConfirmacaoApagar(e.target.value)}
+              placeholder="APAGAR"
+              className="w-full rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-mono focus:border-red-400 focus:outline-none focus:ring-2 focus:ring-red-100"
+            />
+          </div>
+          {msgApagar && (
+            <div className={`rounded-xl px-4 py-3 text-sm ${msgApagar.tipo === "ok" ? "bg-green-50 border border-green-200 text-green-700" : "bg-red-100 border border-red-300 text-red-700"}`}>
+              {msgApagar.texto}
+            </div>
+          )}
+          <button
+            type="submit"
+            disabled={confirmacaoApagar !== "APAGAR" || apagarLoading}
+            className="rounded-xl bg-red-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            {apagarLoading ? "A apagar…" : "Apagar conta definitivamente"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

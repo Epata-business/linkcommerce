@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
 import bcrypt from "bcryptjs";
+
+export const metadata: Metadata = {
+  title: "Criar conta — LinkCommerce",
+  description: "Cria a tua conta gratuita no LinkCommerce e abre a tua loja online em Angola em minutos.",
+};
 
 export default function RegistoPage({
   searchParams,
@@ -136,8 +142,10 @@ export default function RegistoPage({
               Criar conta e continuar →
             </button>
             <p className="text-center text-xs text-slate-400">
-              Ao criar conta aceita os nossos{" "}
-              <span className="underline cursor-pointer">Termos de Serviço</span>.
+              Ao criar conta aceitas os nossos{" "}
+              <Link href="/termos" target="_blank" className="underline hover:text-slate-600 transition-colors">Termos de Serviço</Link>
+              {" "}e a nossa{" "}
+              <Link href="/privacidade" target="_blank" className="underline hover:text-slate-600 transition-colors">Política de Privacidade</Link>.
             </p>
           </form>
         </div>
