@@ -33,38 +33,53 @@ export function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6" role="dialog" aria-label="Preferências de cookies">
-      <div className="max-w-2xl mx-auto rounded-2xl border border-slate-200 bg-white shadow-2xl p-5">
-        <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center">
-            <Cookie className="w-4 h-4 text-indigo-600" strokeWidth={1.75} />
-          </div>
-          <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-bold text-slate-800 mb-1">Cookies e análise de utilização</h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Usamos cookies de análise (PostHog) para perceber como a plataforma é utilizada e melhorá-la.
-              Os teus dados nunca são vendidos. Podes recusar sem perder funcionalidade.{" "}
-              <a href="/privacidade" className="underline hover:text-slate-700 transition-colors">Política de Privacidade</a>.
-            </p>
-          </div>
-          <button onClick={decline} className="flex-shrink-0 text-slate-400 hover:text-slate-600 transition-colors" aria-label="Fechar">
-            <X className="w-4 h-4" />
-          </button>
+    <div className="fixed bottom-4 left-0 right-0 z-50 flex justify-center px-4" role="dialog" aria-label="Preferências de cookies">
+      <div
+        className="flex items-center gap-3 rounded-2xl px-4 py-3 shadow-2xl"
+        style={{
+          background: "rgba(14,16,28,0.92)",
+          border: "1px solid rgba(131,129,251,0.25)",
+          backdropFilter: "blur(20px)",
+          maxWidth: "600px",
+          width: "100%",
+        }}
+      >
+        {/* icon */}
+        <div className="flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center"
+          style={{ background: "rgba(21,61,236,0.2)", border: "1px solid rgba(21,61,236,0.3)" }}>
+          <Cookie className="w-4 h-4" style={{ color: "#8381FB" }} strokeWidth={1.75} />
         </div>
-        <div className="flex items-center gap-3 mt-4 ml-12">
+
+        {/* text */}
+        <p className="flex-1 text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>
+          Usamos cookies de análise para melhorar a plataforma.{" "}
+          <a href="/privacidade" className="underline transition-opacity hover:opacity-80" style={{ color: "rgba(255,255,255,0.75)" }}>
+            Privacidade
+          </a>
+        </p>
+
+        {/* actions */}
+        <div className="flex items-center gap-2 flex-shrink-0">
           <button
             onClick={accept}
-            className="rounded-xl bg-indigo-600 px-5 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors"
+            className="rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
+            style={{ background: "linear-gradient(135deg,#153DEC,#8381FB)" }}
           >
-            Aceitar análise
+            Aceitar
           </button>
           <button
             onClick={decline}
-            className="rounded-xl border border-slate-200 px-5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            className="rounded-xl px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-80"
+            style={{ color: "rgba(255,255,255,0.4)" }}
           >
-            Recusar
+            Não
           </button>
         </div>
+
+        {/* close */}
+        <button onClick={decline} className="flex-shrink-0 transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.25)" }} aria-label="Fechar">
+          <X className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   );
