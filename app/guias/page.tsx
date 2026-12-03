@@ -57,18 +57,9 @@ export default function GuiasPage() {
           >
             <article
               style={{
-                border: "1px solid #e5e7eb",
+                border: `1px solid #e5e7eb`,
                 borderRadius: 12,
                 padding: "20px 24px",
-                transition: "border-color 0.15s, box-shadow 0.15s",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = g.color;
-                (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 20px rgba(0,0,0,0.06)`;
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "#e5e7eb";
-                (e.currentTarget as HTMLElement).style.boxShadow = "none";
               }}
             >
               <span
